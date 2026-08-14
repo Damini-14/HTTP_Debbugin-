@@ -1,0 +1,90 @@
+{
+  "name": "Debugging_HTTP",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        -80
+      ],
+      "id": "6590ac1b-01c1-4786-b891-f18389663112",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -16,
+        -16
+      ],
+      "id": "c67eae30-1863-4246-8c4a-7fefd3f5680c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "https://1cb106c19a1049339451476e8e4885c5.api.mockbin.io/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        208,
+        -16
+      ],
+      "id": "5f6057fe-5bab-4c3c-9023-c6cec8972cf4",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {
+          "message": "Hello There!"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0678654d-a315-462b-bbbe-5b3c3c7cf494",
+  "meta": {
+    "instanceId": "cfcb51d12fba4141367365e3b001eb7218ff57a7541054e6bd9c24bb1de172d2"
+  },
+  "nodeGroups": [],
+  "id": "XubPTYZueHVjlp1H",
+  "tags": []
+}
